@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base Light Theme */
+:root {
+  --bg-primary:   #f2d6ae;
+  --text-primary: #211a44;
+  --border-color: #6b52a5;
+  --bg-secondary: #e2baba;
+  --color-4: #b98b9d;
+
+  /* Shared button dimensions */
+  --btn-height: 2.5rem;
+}
+
+
+/* Dark Theme active when next-themes adds class="dark" to <html> */
+html.dark {
+  --bg-primary:   #211a44;
+  --text-primary: #f2d6ae;
+  --border-color: #985656;
+  --bg-secondary: #a4718f;
+  --color-4: #8f4970;
+}
+
+/* Wrap base typography in Tailwind's base layer */
+@layer base {
+  body {
+    background-color: var(--bg-primary, #4c37b2);
+    color: var(--text-primary);
+    font-family: var(--font-geist-sans), sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+  }
+
+  h1, h2, h3, h4, h5, h6, button {
+    font-family: var(--font-chelsea-market), cursive !important;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* app/globals.css */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
